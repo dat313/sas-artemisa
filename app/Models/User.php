@@ -66,6 +66,18 @@ class User extends Authenticatable
     }
 
     /**
+     * Spaces the user is assigned to, with their dedication (total/parcial).
+     *
+     * @return BelongsToMany<Espacio, $this>
+     */
+    public function espacios(): BelongsToMany
+    {
+        return $this->belongsToMany(Espacio::class, 'espacio_user')
+            ->withPivot('dedication')
+            ->withTimestamps();
+    }
+
+    /**
      * Determine if the user is a super user (unrestricted, all companies).
      */
     public function isSuper(): bool
