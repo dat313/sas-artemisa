@@ -338,6 +338,12 @@ new #[Title('Sucursales')] class extends Component {
                         </flux:table.cell>
                         <flux:table.cell class="text-end">
                             <div class="flex justify-end gap-1">
+                                @can('view', $sucursal)
+                                    <flux:tooltip content="{{ __('Ver espacios y personal') }}">
+                                        <flux:button as="a" href="{{ route('sucursales.show', $sucursal) }}" wire:navigate size="sm" variant="ghost" icon="eye" />
+                                    </flux:tooltip>
+                                @endcan
+
                                 @if ($sucursal->trashed())
                                     @can('restore', $sucursal)
                                         <flux:tooltip content="{{ __('Restaurar') }}">

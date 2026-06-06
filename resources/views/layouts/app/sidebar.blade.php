@@ -33,6 +33,36 @@
                             {{ __('Sucursales') }}
                         </flux:sidebar.item>
                     @endcan
+
+                    @can('viewAny', App\Models\InventoryProduct::class)
+                        <flux:sidebar.item icon="archive-box" :href="route('inventario.index')" :current="request()->routeIs('inventario.*')" wire:navigate>
+                            {{ __('Inventario') }}
+                        </flux:sidebar.item>
+                    @endcan
+
+                    @can('viewAny', App\Models\Reservation::class)
+                        <flux:sidebar.item icon="calendar-days" :href="route('reservas.index')" :current="request()->routeIs('reservas.*')" wire:navigate>
+                            {{ __('Reservas') }}
+                        </flux:sidebar.item>
+                    @endcan
+
+                    @can('viewAny', App\Models\Service::class)
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('servicios.index')" :current="request()->routeIs('servicios.*')" wire:navigate>
+                            {{ __('Servicios') }}
+                        </flux:sidebar.item>
+                    @endcan
+
+                    @can('viewAny', App\Models\Instrument::class)
+                        <flux:sidebar.item icon="wrench-screwdriver" :href="route('instrumental.index')" :current="request()->routeIs('instrumental.*')" wire:navigate>
+                            {{ __('Instrumental') }}
+                        </flux:sidebar.item>
+                    @endcan
+
+                    @can('viewAny', App\Models\CleaningCard::class)
+                        <flux:sidebar.item icon="sparkles" :href="route('limpieza.index')" :current="request()->routeIs('limpieza.*')" wire:navigate>
+                            {{ __('Limpieza') }}
+                        </flux:sidebar.item>
+                    @endcan
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
